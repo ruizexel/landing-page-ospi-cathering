@@ -7,7 +7,16 @@ import { defineConfig } from "vite";
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
-    port: 8080,
+    port: 5187,
+    strictPort: true,
+    // El CRM se sirve en el mismo origen durante el desarrollo para compartir localStorage.
+    proxy: {
+      "/crm": {
+        target: "http://localhost:5188",
+        changeOrigin: true,
+        ws: true,
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {

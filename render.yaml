@@ -1,0 +1,33 @@
+# Render Blueprint: landing + CRM en un único sitio estático.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: ospina-catering
+    runtime: static
+    # El CRM se compila desde crm-app/ (copia incluida en este repositorio),
+    # por lo que el despliegue no depende de carpetas hermanas.
+    buildCommand: npm ci && npm ci --prefix crm-app && npm run build:cloudflare
+    staticPublishPath: ./dist
+    # Si la landing y el CRM se publican en dominios distintos, cambia este
+    # valor por la URL del CRM (p. ej. https://crm.tudominio.com/crm).
+    # Con el sitio combinado se deja vacío y se usa /crm por defecto.
+    routes:
+      - type: rewrite
+        source: /crm
+        destination: /crm/index.html
+      - type: rewrite
+        source: /crm/*
+        destination: /crm/index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

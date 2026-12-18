@@ -1,18 +1,19 @@
-import { ArrowUpRight } from "lucide-react";
+import ContactForm from "./contact-form";
 import { SectionHeading } from "./atoms";
 
 export default function Contact() {
   return (
-    <section id="contacto" className="ospi-section relative overflow-hidden bg-ospi-red-grad text-ospi-cream">
-      <div className="ospi-container relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end lg:gap-16">
-        <div className="max-w-2xl">
-          <SectionHeading eyebrow="Tu próxima celebración empieza aquí" title={<>Tú imaginas el momento.</>} accent="Nosotros lo hacemos posible." />
-          <p className="mt-7 max-w-lg text-base leading-relaxed opacity-75">Gastronomía, logística y un equipo que cuida cada parte del encuentro. Conversemos sobre lo que tienes en mente.</p>
+    <section id="contacto" className="ospi-section bg-ospi-red-grad">
+      <div className="ospi-container ospi-contact-grid ospi-reveal">
+        <div className="ospi-contact-copy">
+          <SectionHeading eyebrow="Contacto" title="Hablemos de" accent="tu celebración."
+            description="Cuéntanos la fecha, el lugar y cuántas personas esperas. Con esos detalles podemos empezar a diseñar tu propuesta. Tu solicitud llega directamente a nuestro panel de seguimiento." />
+          <div className="ospi-contact-detail">
+            <span aria-hidden="true" className="ospi-mark" />
+            <p>Gastronomía, planeación y logística para bodas, eventos corporativos y celebraciones privadas.</p>
+          </div>
         </div>
-        {/* Edita únicamente href para enlazar tu correo, WhatsApp o canal de contacto. */}
-        <a href="mailto:" className="ospi-button shrink-0">
-          Hablemos de tu evento<ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        <ContactForm />
       </div>
     </section>
   );

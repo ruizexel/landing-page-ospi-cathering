@@ -4,10 +4,12 @@ import { steps } from "../content";
 
 export default function Process() {
   return (
-    <section className="ospi-section bg-ospi-red-grad" aria-labelledby="process-title">
-      <div className="ospi-container">
-        <div id="process-title" className="mb-14"><SectionHeading eyebrow="De la primera idea al último detalle" title="Todo conectado." accent="Todo cuidado." /></div>
-        <ol className="grid gap-10 md:grid-cols-3">{steps.map((step) => <ProcessStep key={step.number} {...step} />)}</ol>
+    <section className="ospi-section" aria-labelledby="process-title">
+      <div className="ospi-container grid items-start gap-10 md:grid-cols-2">
+        <div id="process-title" className="ospi-reveal md:sticky md:top-36">
+          <SectionHeading eyebrow="05 / Nuestro proceso" title="De la idea" accent="a la mesa." />
+        </div>
+        <ol>{steps.map((step) => <ProcessStep key={step.number} {...step} />)}</ol>
       </div>
     </section>
   );

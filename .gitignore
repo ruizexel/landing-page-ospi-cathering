@@ -43,3 +43,9 @@ test-results/
 
 # Backup of the invalid Git reference received with the project
 .git.invalid-backup
+
+# Vercel local project link
+.vercel/
+
+# Cloudflare Wrangler local state
+.wrangler/

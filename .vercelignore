@@ -1,0 +1,15 @@
+node_modules
+.git
+.git.invalid-backup
+.vercel
+.env
+.env.*
+dist
+.agents
+.codex
+.aws
+.oj-cache
+.lovable
+playwright-report
+test-results
+*.log

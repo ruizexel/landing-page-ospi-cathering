@@ -272,36 +272,3 @@ html {
     hsl(var(--ospi-red-deep)) 100%
   );
 }
-
-/* Ospi: editorial layout, shared rhythm and accessible controls. */
-@layer components {
-  .ospi-container { @apply mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-12; }
-  .ospi-section { @apply py-20 md:py-28 lg:py-32; }
-  .ospi-eyebrow { @apply text-[10px] font-medium uppercase tracking-[0.24em] text-ospi-gold md:text-[11px]; }
-  .ospi-title { @apply font-serif text-[clamp(2.8rem,4.8vw,4.5rem)] font-normal leading-[0.98] tracking-[-0.035em]; }
-  .ospi-button { @apply inline-flex min-h-12 items-center gap-7 border border-ospi-gold bg-ospi-gold px-6 py-4 text-[10px] font-medium uppercase tracking-[0.17em] text-ospi-red-deep transition-colors hover:border-ospi-cream hover:bg-ospi-cream; }
-  .ospi-text-link { @apply inline-flex min-h-11 items-center gap-3 border-b border-current py-2 text-[10px] uppercase tracking-[0.15em] text-ospi-cream transition-opacity hover:opacity-70; }
-}
-.ospi-landing section[id] { scroll-margin-top: 96px; }
-.ospi-service + .ospi-service { border-left: 1px solid hsl(var(--ospi-gold) / .35); }
-.ospi-landing :focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
-.ospi-skip { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 14px 20px; background: hsl(var(--ospi-cream)); color: hsl(var(--ospi-red-deep)); transform: translateY(-150%); }
-.ospi-skip:focus { transform: translateY(0); }
-@media (max-width: 767px) {
-  .ospi-service + .ospi-service { border-left: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .ospi-landing *, .ospi-landing *::before, .ospi-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-
-.ospi-brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.ospi-brand-mark { width: 60px; height: 50px; object-fit: contain; }
-.ospi-hero-orbit { position: absolute; z-index: -1; width: 72vw; height: 72vw; min-width: 720px; min-height: 720px; right: -37vw; top: -25%; border: 1px solid hsl(var(--ospi-gold) / .18); border-radius: 50%; pointer-events: none; }
-.ospi-hero-orbit::before, .ospi-hero-orbit::after { content: ""; position: absolute; inset: 8%; border: 1px solid hsl(var(--ospi-gold) / .12); border-radius: inherit; }
-.ospi-hero-orbit::after { inset: 16%; }
-@media (max-width: 767px) { .ospi-landing section[id] { scroll-margin-top: 64px; } .ospi-brand-mark { width: 48px; height: 40px; } }
-
-/* Borderless marks: a light CSS treatment keeps the logo readable on burgundy. */
-.ospi-logo { border: 0; object-fit: contain; }
-.ospi-about-logo { filter: brightness(0) invert(1); opacity: .92; }
