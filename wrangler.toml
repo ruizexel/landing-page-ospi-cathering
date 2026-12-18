@@ -1,3 +1,16 @@
 name = "ospina-catering"
-pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-18"
+
+# Workers + static assets (lo que usa el dashboard con Deploy command
+# `npx wrangler deploy`). No uses pages_build_output_dir: eso marca el
+# proyecto como Pages y wrangler deploy falla con "Missing entry-point".
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+# En Cloudflare → Settings → Build:
+# Build command (recomendado):
+#   bun install && bun install --cwd crm-app && bun run build:cloudflare
+#   o: npm ci && npm ci --prefix crm-app && npm run build:cloudflare
+# Deploy command: npx wrangler deploy  (puede quedar así)
+# Root directory: raíz del repo (donde está este archivo)

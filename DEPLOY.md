@@ -24,46 +24,49 @@ npm run verify:deploy
 
 `VITE_CRM_URL` debe quedar **vacío** en el sitio combinado (valor por defecto `/crm`). Se lee al compilar: cambia la variable y vuelve a compilar.
 
-## Cloudflare Pages
+## Cloudflare Workers (static assets)
+
+El dashboard moderno de Cloudflare usa **Workers Builds** con Deploy command `npx wrangler deploy`. `wrangler.toml` debe declarar `[assets]` apuntando a `dist/` (no `pages_build_output_dir`).
 
 ### Opción A: Git integration (recomendada)
 
-En Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** y elige el repositorio `landing-page-ospi-cathering`.
+En Cloudflare dashboard → **Workers & Pages** → conecta el repositorio `landing-page-ospi-cathering`.
 
 | Campo | Valor |
 | --- | --- |
 | Production branch | `main` |
-| Root directory | La raíz del repositorio (donde está `package.json`) |
+| Root directory | La raíz del repositorio (donde está `wrangler.toml`) |
 | Build command | `npm ci && npm ci --prefix crm-app && npm run build:cloudflare` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Node.js version | `22` |
 | Variables de entorno | `VITE_CRM_URL` vacío o ausente |
 
-No hace falta configurar rewrites a mano: `scripts/prepare-cloudflare.mjs` genera `dist/_redirects` durante la compilación con una regla por cada ruta del CRM (`/crm/inicio`, `/crm/seguimiento`, …). La landing usa el fallback SPA nativo de Pages, así que **no añadas un `404.html` en la raíz**: eso desactiva dicho fallback.
+Si el Build command queda solo en `bun run build` / `npm run build`, se publica la landing **sin** el CRM en `/crm/`. Usa `build:cloudflare`.
 
-> ¿Por qué no `/* /index.html 200`? Cloudflare Pages ya sirve `index.html` para rutas sin archivo, y Wrangler descarta esa regla por bucle infinito. Peor aún: una regla `/*` también captura los archivos del bundle y puede servir HTML en lugar de JavaScript. Por eso solo se reescriben las rutas conocidas del CRM, con destino `/crm/`.
+Si aparece *Missing entry-point to Worker script or to assets directory*, el repo no tiene `[assets] directory = "./dist"` en `wrangler.toml` (o sigue usando `pages_build_output_dir`). Haz push de la config de Workers y vuelve a desplegar.
 
-Tras el primer despliegue, verifica:
+No hace falta configurar rewrites a mano: `scripts/prepare-cloudflare.mjs` genera `dist/_redirects` con una regla por cada ruta del CRM. La landing usa `not_found_handling = "single-page-application"` en `wrangler.toml`. **No añadas un `404.html` en la raíz de `dist/`.**
+
+> ¿Por qué no `/* /index.html 200`? Wrangler puede descartar esa regla por bucle y una regla `/*` puede capturar assets del bundle. Solo se reescriben las rutas conocidas del CRM hacia `/crm/`.
+
+Tras el primer despliegue, verifica (ajusta el host: `*.workers.dev` o tu dominio):
 
 ```bash
-curl -I https://TU-PROYECTO.pages.dev/
-curl -I https://TU-PROYECTO.pages.dev/seguimiento      # debe dar 200 con la landing
-curl -I https://TU-PROYECTO.pages.dev/crm/              # debe dar 200 con el CRM
-curl -I https://TU-PROYECTO.pages.dev/crm/seguimiento   # debe dar 200 con el CRM
-curl -I https://TU-PROYECTO.pages.dev/crm/assets/ARCHIVO.js  # Content-Type: application/javascript
+curl -I https://TU-PROYECTO.workers.dev/
+curl -I https://TU-PROYECTO.workers.dev/seguimiento      # 200 con la landing
+curl -I https://TU-PROYECTO.workers.dev/crm/              # 200 con el CRM
+curl -I https://TU-PROYECTO.workers.dev/crm/seguimiento   # 200 con el CRM
+curl -I https://TU-PROYECTO.workers.dev/crm/assets/ARCHIVO.js  # application/javascript
 ```
 
 ### Opción B: Wrangler (subida directa)
 
-`wrangler.toml` ya define el nombre del proyecto y el directorio de salida:
-
 ```bash
 npm ci && npm ci --prefix crm-app
-npx wrangler pages project create ospina-catering   # solo la primera vez
-npm run deploy:cloudflare                            # compila y sube dist/
+npm run deploy:cloudflare   # build:cloudflare + wrangler deploy
 ```
 
-Si el nombre del proyecto es distinto, cambia `name` en `wrangler.toml`.
+Si el nombre del Worker es distinto, cambia `name` en `wrangler.toml`.
 
 ### Dominio propio y variable de entorno
 

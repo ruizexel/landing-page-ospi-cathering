@@ -10,7 +10,7 @@
     "build:combined": "npm run build && npm run build:crm",
     "build:cloudflare": "npm run build:combined && node scripts/prepare-cloudflare.mjs",
     "verify:deploy": "node scripts/verify-deploy.mjs",
-    "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy dist",
+    "deploy:cloudflare": "npm run build:cloudflare && npx wrangler deploy",
     "crm:sync": "node scripts/sync-crm.mjs",
     "dev:crm": "npm run crm:sync && npm --prefix crm-app run dev",
     "build:dev": "vite build --mode development",
